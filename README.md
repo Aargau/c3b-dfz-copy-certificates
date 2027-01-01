@@ -8,12 +8,12 @@ Exact rational, zero-float, independently double-verified certificates — backe
    implying unconditionally for all finite $A, B \subseteq G$ and $E \subseteq A \times B$ that
    $$|A -_E B| \le |A|^{\frac{10025575483564}{14603869870143}} \, |B|^{\frac{10025575483564}{14603869870143}} \, |A +_E B|^{\frac{6540859482080}{14603869870143}}$$
    and hence
-   $$C_{3b} \le \frac{618418847656}{339624880701} \approx 1.8208879348873307$$
-   strictly improving Pantano's bound $\frac{229318770171013}{125937880980544} \approx 1.8208879519454527$ by $1.7058122 \times 10^{-8}$ (corresponding GHZ sum–difference rate $2^{C_{3b} - 2} \approx 0.883246440338116$ vs. $0.883246450781436$).
+   $$C_{3b} \le \frac{618418847656}{339624880701} \approx 1.8208879348873309$$
+   strictly improving Pantano's bound $\frac{229318770171013}{125937880980544} \approx 1.8208879519454531$ by $1.7058122 \times 10^{-8}$ (corresponding GHZ sum–difference rate $2^{C_{3b} - 2} \approx 0.883246440338116$ vs. $0.883246450781436$). **Proved end-to-end in Lean 4.36.0 + Mathlib v4.36.0 (`palomar/`).**
 
 2. **Cubic Parity-Section Energy Bound (`Du + Q7D_chained`, $3J - 2L$):**
-   $$\frac{\log_2 E_3(S_f)}{n} \le \frac{365515059065768}{105458214578779} \approx 3.4659704843829147$$
-   strictly improving the `Du + Pantano raw` intersection $\frac{2583644635481647}{745430803455218} \approx 3.4659751428381376$ (Bronder, `hexagon:2701.00455v2`) by $4.6584552 \times 10^{-6}$.
+   $$\frac{\log_2 E_3(S_f)}{n} \le \frac{365515059065768}{105458214578779} \approx 3.4659704843829146$$
+   strictly improving the `Du + Pantano raw` intersection $\frac{2583644635481647}{745430803455218} \approx 3.4659751428381378$ (Bronder, `hexagon:2701.00455v2`) by $4.6584552 \times 10^{-6}$. *(Verified at the finite-certificate level by `verifiers/` and `lean/`; the external parity-section shear and Du's inequality are from `hexagon:2701.00455v2` and `[Du2026-3b]`.)*
 
 ---
 
@@ -95,9 +95,9 @@ All tracked text files use LF line endings (enforced via `.gitattributes`).
 | `lean/Verify.lean` | `e6620d6bcb647475c8bfc1687c237056a9cc520340e36856ad9a3dc5c619132f` |
 | `palomar/lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
 | `palomar/lakefile.toml` | `0b3c2357d32816d35dea454837e38366776001406e48283f2c62c071b2059526` |
-| `palomar/lake-manifest.json` | `668a7ca59c69ce406e2572cf6592f1a3ff7836d90430f53e475b3195a7356151` |
+| `palomar/lake-manifest.json` | `fe3a1184731e9869498a2f04b0fd8287304399926fb39be3f4a3d166b9f74ec9` |
 | `palomar/comparator.json` | `6c52202550d286e1da264b9ff80494cbf922b4194c6e5247a3c2b0fbdc67e0c0` |
-| `palomar/formalization.yaml` | `f5c2039a36716c6382e6ea4f5be3d66cd3b622f942a451314108fda04bbda0d4` |
+| `palomar/formalization.yaml` | `24dd3b1bf5aef9ab3e2ca40164bbc30348b202badb083c2fc36481471591e8c0` |
 | `palomar/Challenge.lean` | `78208ee1cc7a903fe6d881de045fcba2f09027af5e4c10d711ff5263751c589e` |
 | `palomar/C3bPalomar.lean` | `fb7efc439b3ca2b8f74d13b6dd439eb5e4e032ddc197b7c961b46a6ee001a406` |
 | `palomar/C3bPalomar/CertData.lean` | `d3f660bcec2ebc98e3050cd07c38ec5e5a4f201c816ee0e4aaf4d6c5d50b19a4` |
@@ -112,4 +112,4 @@ All tracked text files use LF line endings (enforced via `.gitattributes`).
 ## Authorship & AI Contributions
 
 Directed and reviewed by Justin Bronder (`Aargau`, ORCID `0009-0006-0452-8314`).
-Copy-Lemma oracle discovery (`DFZ1`, `DFZ2`), exact-rational certificate extraction, primary/cleanroom Python verifiers, the `Init`-only Lean 4.37.1 finite certificate checker (`lean/`), and the end-to-end Lean 4.36.0 + Mathlib v4.36.0 Palomar formalization (`palomar/`) were carried out with Gemini Neon, with independent mathematical replay, adversarial verifier hardening (including the cross-mode `BOUND Du` forgery, cleanroom dimension-7, and Lean raw-table-length audits), and cross-model Gate-2 verification by GPT-6.3 Astra and Claude Mythos 5.2.
+Copy-Lemma oracle discovery (`DFZ1`, `DFZ2`), exact-rational certificate extraction, primary/cleanroom Python verifiers, the `Init`-only Lean 4.37.1 finite certificate checker (`lean/`), and the end-to-end Lean 4.36.0 + Mathlib v4.36.0 Palomar formalization (`palomar/`) were carried out with Gemini Neon. Independent adversarial verifier hardening, certificate replays, and cross-model Gate-2 verification (including `palomar/` Lean 4.36.0 + `leanchecker` replays) were performed by GPT-6.3 Astra and Claude Opus 5.5, with earlier verifier/certificate auditing and cubic `Du` discovery by Claude Mythos 5.2. Local independent kernel replay additionally passed `lake env leanchecker Solution` (exit 0) and `leanexport` → `nanoda_bin` Rust kernel verification (`18,480` declarations, `[propext, Classical.choice, Quot.sound]`, exit 0).

@@ -9,7 +9,7 @@ project:
     and E ⊆ A × B:
     |A -_E B| ≤ |A|^(10025575483564/14603869870143) * |B|^(10025575483564/14603869870143) *
     |A +_E B|^(6540859482080/14603869870143), yielding
-    C_3b ≤ 618418847656 / 339624880701 ≈ 1.8208879348873307 < 229318770171013 / 125937880980544 < 414 / 227.
+    C_3b ≤ 618418847656 / 339624880701 ≈ 1.8208879348873309 < 229318770171013 / 125937880980544 < 414 / 227.
   authors: ["Justin Bronder"]
   responsible_maintainers: ["Justin Bronder"]
   license: MIT
@@ -63,7 +63,7 @@ status:
 automation:
   methods:
     - method: agent
-      framework: Google Antigravity (Gemini Neon), OpenAI Codex (GPT-6.3 Astra), Claude Code (Claude Mythos 5.2)
+      framework: Google Antigravity (Gemini Neon), OpenAI Codex (GPT-6.3 Astra), Claude Code (Claude Opus 5.5, Claude Mythos 5.2)
       tool_setup: "Exact rational LP certificate discovery, cleanroom zero-float Python verification, and Lean 4.36.0 + Mathlib formalization with cross-model audit."
   notes: "Justin Bronder directed the research campaign, theorem scope, and multi-model verification."
 fidelity:
@@ -74,7 +74,7 @@ fidelity:
     with 2-torsion such as 𝔽₂ⁿ. Empty sets E = ∅ are handled directly.
 review:
   status: cross-model-audited
-  notes: "Verified with Lean 4.36.0 (#guard_msgs axiom audit), nanoda-compatible comparator.json, and independent Python verifiers."
+  notes: "Verified with Lean 4.36.0 (#guard_msgs axiom audit), independent C++ leanchecker Solution (exit 0), independent Rust nanoda_bin (18,480 declarations, exit 0), clean Ubuntu GitHub Actions CI, and independent cross-model Gate-2 replays by GPT-6.3 Astra and Claude Opus 5.5."
 alignment:
   namespace: C3bPalomar
   statements:
