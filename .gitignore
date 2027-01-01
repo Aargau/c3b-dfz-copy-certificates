@@ -1,4 +1,7 @@
 lean/.lake/
+lean/lake-manifest.json
+palomar/.lake/
+.claude/
 __pycache__/
 *.pyc
 .DS_Store

@@ -24,3 +24,19 @@ jobs:
       - name: Build Lean 4.37.1 proof & guarded axiom audit
         working-directory: lean
         run: lake build
+
+  verify-palomar:
+    name: End-to-End Lean 4.36.0 + Mathlib Palomar Formalization
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Fetch Mathlib cache and build Palomar proof & AxiomAudit
+        working-directory: palomar
+        run: |
+          lake exe cache get
+          lake build

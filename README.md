@@ -1,6 +1,6 @@
 # Self-Contained Q7D Copy-Lemma Certificates (`DFZ1`, `DFZ2`, `E_k`) for $C_{3b}$ and Cubic Parity-Section Energy
 
-Exact rational, zero-float, independently double-verified certificates (with an `Init`-only Lean 4.37.1 finite certificate checker) establishing two strict improvements on the Katz–Tao / Balog–Szemerédi–Gowers sum–difference hierarchy for arbitrary finite abelian groups (no 2-torsion assumption):
+Exact rational, zero-float, independently double-verified certificates — backed by **both** a complete end-to-end Lean 4.36.0 + Mathlib v4.36.0 Palomar Registry formalization (`palomar/`, proving `C3bPalomar.c3b_kakeya_upper_bound` from the finite combinatorial definition of $C_{3b}$ for arbitrary abelian groups) and a standalone `Init`-only Lean 4.37.1 finite certificate checker (`lean/`) — establishing two strict improvements on the Katz–Tao / Balog–Szemerédi–Gowers sum–difference hierarchy for arbitrary finite abelian groups (no 2-torsion assumption):
 
 1. **All-Abelian-Groups Sum–Difference Constant $C_{3b}$ (New Upper Bound):**
    $$14603869870143\,H(X - Y) \le 10025575483564\,[H(X) + H(Y)] + 6540859482080\,H(X + Y)$$
@@ -51,8 +51,30 @@ lake build
   - the explicit Copy-Lemma derivations of `DFZ1`, `DFZ2`, `E_3`, and the symbolic quadratic inductive step `E_k - E_{k-1}` together with algebraic positivity `quad_pos_of_nonneg` for all $k \ge 4$,
   - explicit $\mathbb{Z}$-span / difference-injectivity closure witnesses for all `366` raw flats (with exact table-length guard `rawFlats.length == 366`) and guarded symmetry paths for all `173` canonical flats across `74` orbit representatives (zero trusted HNF inside Lean),
   - row positivity, CI inventory, allowed-bound enforcement, exact zero non-empty residuals, exact symmetrization, and strict rational comparisons for both `C_3b` (`70` rows, $\max k = 1197$) and `DuQ7D_A` (`71` rows, $\max k = 939$).
-- **Scope boundary:** The semantic reduction from arbitrary finite abelian groups to the Q7D Shannon/Copy-Lemma entropy model, distributional symmetry invariance, and Du's cardinality/entropy inequality remain outside this `Init`-only Lean kernel.
+- **Scope boundary (`lean/`):** The `Init`-only checker verifies the exact rational finite certificates for both `C_3b` and `DuQ7D_A`; the end-to-end semantic reduction from arbitrary abelian groups for `C_3b` is formalized in `palomar/` below.
 - **Axiom audit (`lean/Verify.lean`):** `#guard_msgs in #print axioms` on all `17` exported theorems certifies dependence solely on Lean's standard core axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx` and zero `Lean.ofReduceBool`.
+
+### 3. End-to-End Lean 4.36.0 + Mathlib v4.36.0 Palomar Formalization (`palomar/`, Zero `sorry`, Zero `native_decide`)
+
+```bash
+cd palomar
+lake exe cache get
+lake build
+```
+
+- **Target theorem (`palomar/Solution.lean`, matching `palomar/Challenge.lean` verbatim):** `C3bPalomar.c3b_kakeya_upper_bound : TargetStatement` proves directly from the finite combinatorial definitions of `graphSum`, `graphDiff`, `IsAdmissibleKakeyaExp`, and `C_3b`:
+  1. **Universal all-abelian-groups weighted bound** (`∀ {G : Type} [AddCommGroup G] [DecidableEq G]`, including groups with 2-torsion such as $\mathbb{F}_2^n$):
+     $$|A -_E B| \le |A|^{\frac{10025575483564}{14603869870143}} \, |B|^{\frac{10025575483564}{14603869870143}} \, |A +_E B|^{\frac{6540859482080}{14603869870143}}$$
+  2. **Universal all-abelian-groups unweighted Kakeya bound:**
+     $$|A -_E B| \le \max(|A|, |B|, |A +_E B|)^{\frac{618418847656}{339624880701}}$$
+  3. **Non-degeneracy and strict rational comparisons:** `BddBelow {c : ℝ | IsAdmissibleKakeyaExp c}`, $1 \le C_{3b} \le \frac{618418847656}{339624880701} < \frac{229318770171013}{125937880980544} < \frac{414}{227}$.
+- **End-to-end semantic proof chain:**
+  - `palomar/C3bPalomar/CertData.lean`: Exact integer certificate data (`366` raw flats, `173` canonical flats, `74` orbits, `70` certificate rows, `DFZ1` copy recipe, `E_3` base, and symbolic quadratic step `E_k - E_{k-1}`).
+  - `palomar/C3bPalomar/Entropy.lean`: Finite discrete Shannon entropy (`FinProb`), data processing (`H_map_le`), support-bijection invariance (`H_eq_of_supp_equiv`), cardinality bound (`H_le_log_card`), uniform entropy (`H_uniform_val`), submodularity (`H_submod`), and conditional independent copies (`condCopy`, exact marginal/symmetry/factorization laws, zero conditional mutual information `condCopy_cmi_zero`).
+  - `palomar/C3bPalomar/CopyLemma.lean`: Soundness of `DFZ1` (`dfz1_sound`), `E_3` (`matus_E3_sound`), and the infinite Matúš family `E_k` for all $k \ge 3$ (`matus_Ek_sound`) over arbitrary finite probability spaces.
+  - `palomar/C3bPalomar/Q7DModel.lean`: Explicit 5-step conditional-copy Q7D tower `μ₁..μ₅` over arbitrary `[AddCommGroup G]`, closed-form mass formulas, all `5` guarded symmetries `applySym 0..4`, all `13` difference-injective vertex marginals, all `5` `ciDef` conditional independences, all `70` certificate rows, exact residual cancellation, and symmetrization (`c3b_entropy_all_groups`).
+  - `palomar/Solution.lean` & `palomar/AxiomAudit.lean`: Uniform distribution over $D = A -_E B$ with chosen representatives $(X, Y) \in E$, reduction to `TargetStatement`, and `#guard_msgs in #print axioms C3bPalomar.c3b_kakeya_upper_bound` certifying dependence strictly on `[propext, Classical.choice, Quot.sound]`.
+  - `palomar/Challenge.lean`, `palomar/comparator.json` (`enable_nanoda: true`), `palomar/formalization.yaml` (Palomar Registry `v0.4` metadata). Only `Challenge.lean` contains the single intentional `sorry` placeholder required by the Palomar comparator.
 
 ---
 
@@ -68,10 +90,23 @@ All tracked text files use LF line endings (enforced via `.gitattributes`).
 | `verifiers/verify_c3b_dfz_cleanroom.py` | `5acbb6949c71b357cc79f3b4f52251d07318e50703ae8af211f0ccf95c587cb3` |
 | `lean/C3bQ7DDFZ.lean` | `d70b70d4f0c72ea271ec85e6106f44150a6cd9be8219ff7f585bc0901ef81502` |
 | `lean/Verify.lean` | `e6620d6bcb647475c8bfc1687c237056a9cc520340e36856ad9a3dc5c619132f` |
+| `palomar/lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
+| `palomar/lakefile.toml` | `0b3c2357d32816d35dea454837e38366776001406e48283f2c62c071b2059526` |
+| `palomar/lake-manifest.json` | `668a7ca59c69ce406e2572cf6592f1a3ff7836d90430f53e475b3195a7356151` |
+| `palomar/comparator.json` | `6c52202550d286e1da264b9ff80494cbf922b4194c6e5247a3c2b0fbdc67e0c0` |
+| `palomar/formalization.yaml` | `f5c2039a36716c6382e6ea4f5be3d66cd3b622f942a451314108fda04bbda0d4` |
+| `palomar/Challenge.lean` | `78208ee1cc7a903fe6d881de045fcba2f09027af5e4c10d711ff5263751c589e` |
+| `palomar/C3bPalomar.lean` | `fb7efc439b3ca2b8f74d13b6dd439eb5e4e032ddc197b7c961b46a6ee001a406` |
+| `palomar/C3bPalomar/CertData.lean` | `d3f660bcec2ebc98e3050cd07c38ec5e5a4f201c816ee0e4aaf4d6c5d50b19a4` |
+| `palomar/C3bPalomar/Entropy.lean` | `9dcc4c804fecd8ed5c2386380196775b23aa462674851b6f60720d6254cecb6f` |
+| `palomar/C3bPalomar/CopyLemma.lean` | `edece42527fddd1cc1baf2731a90a80b50432b77c8fd3cdcc4b96e7fff0dff9d` |
+| `palomar/C3bPalomar/Q7DModel.lean` | `6ab8281be8bd4fdb1dca0ec9acd759e0967f079bdefa25e3c0c9fa2cf0b8761c` |
+| `palomar/Solution.lean` | `04425e976de27e2b64c92ebfb7edca7bb434493c82bd8d6dd9a9b1b2872233ac` |
+| `palomar/AxiomAudit.lean` | `5edf6a6df89968b32a181ec4801ce719f16a21b8195dbcbbfbb3e3161460518b` |
 
 ---
 
 ## Authorship & AI Contributions
 
 Directed and reviewed by Justin Bronder (`Aargau`, ORCID `0009-0006-0452-8314`).
-Copy-Lemma oracle discovery (`DFZ1`, `DFZ2`), exact-rational certificate extraction, primary/cleanroom Python verifiers, and the `Init`-only Lean 4.37.1 finite certificate checker were carried out with Gemini Neon, with independent mathematical replay, adversarial verifier hardening (including the cross-mode `BOUND Du` forgery, cleanroom dimension-7, and Lean raw-table-length audits), and cross-model Gate-2 verification by GPT-6.3 Astra and Claude Mythos 5.2.
+Copy-Lemma oracle discovery (`DFZ1`, `DFZ2`), exact-rational certificate extraction, primary/cleanroom Python verifiers, the `Init`-only Lean 4.37.1 finite certificate checker (`lean/`), and the end-to-end Lean 4.36.0 + Mathlib v4.36.0 Palomar formalization (`palomar/`) were carried out with Gemini Neon, with independent mathematical replay, adversarial verifier hardening (including the cross-mode `BOUND Du` forgery, cleanroom dimension-7, and Lean raw-table-length audits), and cross-model Gate-2 verification by GPT-6.3 Astra and Claude Mythos 5.2.
