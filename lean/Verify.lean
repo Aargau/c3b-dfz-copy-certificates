@@ -1,4 +1,6 @@
-import C3bQ7DDFZ
+module
+
+public import C3bQ7DDFZ
 
 /-!
 # Guarded Axiom Audit for `C3bQ7DDFZ`

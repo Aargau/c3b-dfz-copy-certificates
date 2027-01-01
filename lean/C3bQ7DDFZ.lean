@@ -1,3 +1,5 @@
+module
+
 /-!
 # Standalone Lean 4 Certificate Checker for Q7D Copy-Lemma Bounds (`DFZ1`, `DFZ2`, `E_k`)
 
@@ -18,6 +20,8 @@ symmetrization, and strict rational comparisons. The semantic reduction from arb
 abelian groups to the Q7D Shannon/Copy-Lemma entropy model, distributional symmetry invariance,
 and Du's cardinality/entropy inequality remain outside this `Init`-only Lean kernel.
 -/
+
+@[expose] public section
 
 namespace C3bQ7DDFZ
 

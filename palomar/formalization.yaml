@@ -1,84 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
-  name: "All-Abelian-Groups C_3b Upper Bound via Copy-Lemma Non-Shannon Entropy Certificates"
+  name: "All-Abelian-Groups Upper Bound C_3b <= 618418847656 / 339624880701"
   description: >-
-    End-to-end Lean 4.36.0 + Mathlib formalization of an all-abelian-groups
-    Kakeya sum-difference bound using a 5-step conditional-copy Q7D tower and
-    exact rational non-Shannon entropy certificates (DFZ1 + Matúš E_k for k ≥ 3).
-    For every abelian group G (with no torsion hypotheses), finite subsets A, B ⊆ G,
-    and E ⊆ A × B:
-    |A -_E B| ≤ |A|^(10025575483564/14603869870143) * |B|^(10025575483564/14603869870143) *
-    |A +_E B|^(6540859482080/14603869870143), yielding
-    C_3b ≤ 618418847656 / 339624880701 ≈ 1.8208879348873309 < 229318770171013 / 125937880980544 < 414 / 227.
-  authors: ["Justin Bronder"]
-  responsible_maintainers: ["Justin Bronder"]
-  license: MIT
+    End-to-end Lean 4.36.0 + Mathlib v4.36.0 formalization establishing an exact
+    rational upper bound on the Kakeya-type sum-difference constant
+    C_3b = SD({0, 1, infty}; -1) (teorth/optimizationproblems constant 3b).
+    Using a 5-step conditional-copy Q7D tower and exact rational non-Shannon
+    entropy certificates combining the Matúš E_k family (proved inductively for
+    all k >= 3) with a 2-step Copy-Lemma Dougherty-Freiling-Zeger inequality
+    (DFZ1, proved from first principles), the proof establishes for every
+    abelian group G : Type (with no 2-torsion assumption, including R, Z, and
+    F_2^n) and all finite subsets A, B subset G and E subset A x B:
+      |A -_E B| <= |A|^(10025575483564/14603869870143)
+                 * |B|^(10025575483564/14603869870143)
+                 * |A +_E B|^(6540859482080/14603869870143)
+                <= max(|A|, |B|, |A +_E B|)^(618418847656/339624880701),
+    yielding 1 <= C_3b <= 618418847656/339624880701 = 1.8208879348873309...
+    strictly improving both the unstarred bound 414/227 ([Du2026-3b]) and the
+    starred bound 229318770171013/125937880980544 ([Pan2026-3b]). Verified on
+    Mathlib v4.36.0 using only standard axioms [propext, Classical.choice,
+    Quot.sound] with zero sorry outside Challenge.lean and zero native_decide.
+  authors:
+    - "Justin Bronder"
+  license: "MIT"
+  responsible_maintainers:
+    - "Justin Bronder"
+
 classification:
-  arxiv: [math.CO, math.NT, cs.IT]
-  msc2020: [11B30, 94A17, 52C10]
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+    - "math.IT"
+  msc2020:
+    - "11B30"
+    - "11P70"
+    - "94A17"
+
 sources:
-  - title: "Kakeya-type sum-difference constant (3b)"
-    authors: ["Terence Tao"]
+  - title: "All-Abelian-Groups Upper Bound C_3b <= 618418847656 / 339624880701 via Q7D Copy-Lemma Non-Shannon Entropy Certificates"
+    authors:
+      - "Justin Bronder"
+    type: "original-proof"
+    location: "Challenge.lean: C3bPalomar.c3b_kakeya_upper_bound"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original exact rational non-Shannon dual certificate on the 5-step
+      conditional-copy Q7D tower (70 rows, 74 orbit representatives, DFZ1 plus
+      Matúš E_k up to k = 1197) establishing
+      14603869870143 H(X - Y) <= 10025575483564 (H(X) + H(Y)) + 6540859482080 H(X + Y)
+      for every difference-injective pair (X, Y) in every abelian group G : Type.
+  - title: "Optimization Problems: Constant 3b (Kakeya-type sum-difference constant)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
     id: "https://teorth.github.io/optimizationproblems/constants/3b.html"
-    type: web post
-    relationship: background
-    location: "Entry 3b, definition and upper bounds"
-    note: "Source of the graph sum-difference formulation and ledger comparison against 414/227 and 229318770171013/125937880980544."
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/3b.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Public problem table defining C_3b and tracking upper bounds including [Du2026-3b] (414/227) and [Pan2026-3b] (229318770171013/125937880980544)."
   - title: "Bounds on arithmetic projections, and applications to the Kakeya conjecture"
-    authors: ["Nets Hawk Katz", "Terence Tao"]
-    id: "https://doi.org/10.4310/MRL.1999.v6.n6.a3"
-    type: article
-    relationship: background
+    authors:
+      - "Nets Hawk Katz"
+      - "Terence Tao"
+    id: "doi:10.4310/MRL.1999.v6.n6.a3"
+    type: "paper"
+    location: "https://doi.org/10.4310/MRL.1999.v6.n6.a3"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes the classical Katz-Tao upper bound C_3b <= 11/6."
   - title: "Infinitely many information inequalities"
-    authors: ["František Matúš"]
-    id: "https://doi.org/10.1109/ISIT.2007.4557201"
-    type: article
-    relationship: background
-    note: "Source of the infinite non-Shannon family E_k (k ≥ 3) proved inductively inside C3bPalomar/CopyLemma.lean."
+    authors:
+      - "František Matúš"
+    id: "doi:10.1109/ISIT.2007.4557201"
+    type: "paper"
+    location: "https://doi.org/10.1109/ISIT.2007.4557201"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Source of the infinite non-Shannon family E_k (k >= 3), proved inductively from first principles inside C3bPalomar/CopyLemma.lean."
   - title: "Non-Shannon-type inequalities via linear programming"
-    authors: ["Randall Dougherty", "Christopher Freiling", "Kenneth Zeger"]
-    id: "https://doi.org/10.1109/TIT.2011.2133670"
-    type: article
-    relationship: background
-    note: "Source of the DFZ1 non-Shannon inequality proved via a 2-step copy recipe inside C3bPalomar/CopyLemma.lean."
+    authors:
+      - "Randall Dougherty"
+      - "Christopher Freiling"
+      - "Kenneth Zeger"
+    id: "doi:10.1109/TIT.2011.2133670"
+    type: "paper"
+    location: "https://doi.org/10.1109/TIT.2011.2133670"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Source of the Copy-Lemma DFZ1 non-Shannon inequality, proved via a 2-step conditional-copy recipe inside C3bPalomar/CopyLemma.lean."
+  - title: "All-abelian-groups upper bound C_3b <= 229318770171013/125937880980544 via chained 5-step conditional-copy coupling"
+    authors:
+      - "Jason Pantano"
+    id: "doi:10.5281/zenodo.25706682"
+    type: "other"
+    location: "https://github.com/Jallocates/math-records-dec2026/tree/eb83c720883c5aa49ab004cde17e7e6d3aced46e/c3b_kakeya"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Previous best starred upper bound [Pan2026-3b] (229318770171013/125937880980544), strictly improved by 1.7058122e-8."
+
 related_formalizations:
   - id: "https://github.com/math-optimization-problems/c3b-kakeya-sum-difference/tree/f085c8f90ddfc68273feee05b121a921342d963b/upper-bound-lean"
-    relationship: improves
+    relationship: "supersedes"
     note: "Improves the unstarred Palomar bound 414/227 (PALOMAR-2026-12-19-000272 v1) to 618418847656/339624880701."
   - id: "https://github.com/Jallocates/math-records-dec2026/tree/eb83c720883c5aa49ab004cde17e7e6d3aced46e/c3b_kakeya"
-    relationship: improves
-    note: "Strictly improves the starred bound 229318770171013/125937880980544 while certifying the complete semantic reduction for arbitrary abelian groups."
+    relationship: "supersedes"
+    note: "Strictly improves the starred bound 229318770171013/125937880980544 while certifying the complete end-to-end semantic reduction for arbitrary abelian groups."
+
 status:
   scope: >-
-    Complete end-to-end formal proof from the finite combinatorial definition of
+    Complete end-to-end formal proof from the finite combinatorial definitions of
     graphSum, graphDiff, IsAdmissibleKakeyaExp, and C_3b in Challenge.lean to
     C3bPalomar.c3b_kakeya_upper_bound in Solution.lean, including discrete Shannon
-    entropy, conditional independent copies, DFZ1 and all-k Matúš E_k copy-lemma
-    soundness, the 5-step Q7D tower, all 5 guarded symmetries, all 13 difference-injective
-    vertex marginals, and all 70 certificate rows. Challenge.lean contains the single
-    intentional sorry placeholder for comparator verification.
+    entropy (Entropy.lean), conditional independent copies, DFZ1 and all-k Matúš
+    E_k copy-lemma soundness (CopyLemma.lean), the 5-step Q7D tower, all 5 guarded
+    symmetries, all 13 difference-injective vertex marginals, and all 70 certificate
+    rows (Q7DModel.lean). Challenge.lean contains the single intentional sorry
+    placeholder for Comparator verification.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: [propext, Classical.choice, Quot.sound]
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C3bPalomar.c3b_kakeya_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - method: agent
-      framework: Google Antigravity (Gemini Neon), OpenAI Codex (GPT-6.3 Astra), Claude Code (Claude Opus 5.5, Claude Mythos 5.2)
-      tool_setup: "Exact rational LP certificate discovery, cleanroom zero-float Python verification, and Lean 4.36.0 + Mathlib formalization with cross-model audit."
+    - method: "agent"
+      framework: "Google Antigravity (Gemini Neon), OpenAI Codex (GPT-6.3 Astra), Claude Code (Claude Opus 5.5, Claude Mythos 5.2)"
+      tool_setup: "Exact rational LP certificate discovery, cleanroom zero-float Python verification, and Lean 4.36.0 + Mathlib v4.36.0 formalization with cross-model audit."
   notes: "Justin Bronder directed the research campaign, theorem scope, and multi-model verification."
+
 fidelity:
   divergences: >-
-    C_3b is defined as the infimum of admissible exponents c over finite subsets
-    A, B ⊆ ℝ and E ⊆ A × B. Both the weighted and unweighted inequalities are proved
-    more generally for every abelian group G with [AddCommGroup G], including groups
-    with 2-torsion such as 𝔽₂ⁿ. Empty sets E = ∅ are handled directly.
+    (1) C_3b is defined as sInf {c : R | IsAdmissibleKakeyaExp c}, whereas
+    constants/3b.md writes "least exponent"; attainment of the infimum is not
+    asserted separately, while TargetStatement explicitly proves BddBelow,
+    1 <= C_3b, and C_3b <= 618418847656/339624880701. (2) Both the weighted and
+    unweighted inequalities are proved more generally for every abelian group
+    G : Type (universe 0) with [AddCommGroup G], including groups with 2-torsion
+    such as F_2^n. Empty sets E = emptyset are handled directly.
+
 review:
-  status: cross-model-audited
-  notes: "Verified with Lean 4.36.0 (#guard_msgs axiom audit), independent C++ leanchecker Solution (exit 0), independent Rust nanoda_bin (18,480 declarations, exit 0), clean Ubuntu GitHub Actions CI, and independent cross-model Gate-2 replays by GPT-6.3 Astra and Claude Opus 5.5."
+  status: "agent-reviewed"
+  notes: >-
+    Mechanically checked in Lean 4.36.0 (#guard_msgs axiom audit), independent
+    C++ leanchecker Solution (exit 0), independent Rust nanoda_bin (18,480
+    declarations, exit 0), clean Ubuntu GitHub Actions CI, and independent
+    cross-model Gate-2 replays by GPT-6.3 Astra and Claude Opus 5.5.
+
 alignment:
-  namespace: C3bPalomar
+  namespace: "C3bPalomar"
   statements:
-    - source: "Weighted and unweighted all-abelian-groups bounds and C_3b ≤ 618418847656 / 339624880701"
-      lean: C3bPalomar.c3b_kakeya_upper_bound
-      module: Solution
-      status: proved
+    - source: "teorth/optimizationproblems constant 3b (Kakeya-type sum-difference constant)"
+      lean: "C3bPalomar.c3b_kakeya_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves weighted and unweighted all-abelian-group bounds (G : Type),
+        BddBelow and 1 <= C_3b, and C_3b <= 618418847656/339624880701
+        < 229318770171013/125937880980544 < 414/227.
+    - source: "Weighted partial sum-difference inequality for abelian groups"
+      lean: "C3bPalomar.c3b_weighted_all_groups"
+      module: "Solution"
+      status: "proved"
+      note: "Valid in every abelian group G : Type without assuming the absence of 2-torsion."
+    - source: "Difference-injective Q7D entropy inequality for arbitrary abelian groups"
+      lean: "C3bPalomar.c3b_entropy_all_groups"
+      module: "C3bPalomar.Q7DModel"
+      status: "proved"
+      note: "Proves 14603869870143 H(X - Y) <= 10025575483564 (H(X) + H(Y)) + 6540859482080 H(X + Y)."
