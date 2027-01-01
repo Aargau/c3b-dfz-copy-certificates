@@ -1,0 +1,84 @@
+version: "v0.4"
+project:
+  name: "All-Abelian-Groups C_3b Upper Bound via Copy-Lemma Non-Shannon Entropy Certificates"
+  description: >-
+    End-to-end Lean 4.36.0 + Mathlib formalization of an all-abelian-groups
+    Kakeya sum-difference bound using a 5-step conditional-copy Q7D tower and
+    exact rational non-Shannon entropy certificates (DFZ1 + Matúš E_k for k ≥ 3).
+    For every abelian group G (with no torsion hypotheses), finite subsets A, B ⊆ G,
+    and E ⊆ A × B:
+    |A -_E B| ≤ |A|^(10025575483564/14603869870143) * |B|^(10025575483564/14603869870143) *
+    |A +_E B|^(6540859482080/14603869870143), yielding
+    C_3b ≤ 618418847656 / 339624880701 ≈ 1.8208879348873309 < 229318770171013 / 125937880980544 < 414 / 227.
+  authors: ["Justin Bronder"]
+  responsible_maintainers: ["Justin Bronder"]
+  license: MIT
+classification:
+  arxiv: [math.CO, math.NT, cs.IT]
+  msc2020: [11B30, 94A17, 52C10]
+sources:
+  - title: "Kakeya-type sum-difference constant (3b)"
+    authors: ["Terence Tao"]
+    id: "https://teorth.github.io/optimizationproblems/constants/3b.html"
+    type: web post
+    relationship: background
+    location: "Entry 3b, definition and upper bounds"
+    note: "Source of the graph sum-difference formulation and ledger comparison against 414/227 and 229318770171013/125937880980544."
+  - title: "Bounds on arithmetic projections, and applications to the Kakeya conjecture"
+    authors: ["Nets Hawk Katz", "Terence Tao"]
+    id: "https://doi.org/10.4310/MRL.1999.v6.n6.a3"
+    type: article
+    relationship: background
+  - title: "Infinitely many information inequalities"
+    authors: ["František Matúš"]
+    id: "https://doi.org/10.1109/ISIT.2007.4557201"
+    type: article
+    relationship: background
+    note: "Source of the infinite non-Shannon family E_k (k ≥ 3) proved inductively inside C3bPalomar/CopyLemma.lean."
+  - title: "Non-Shannon-type inequalities via linear programming"
+    authors: ["Randall Dougherty", "Christopher Freiling", "Kenneth Zeger"]
+    id: "https://doi.org/10.1109/TIT.2011.2133670"
+    type: article
+    relationship: background
+    note: "Source of the DFZ1 non-Shannon inequality proved via a 2-step copy recipe inside C3bPalomar/CopyLemma.lean."
+related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c3b-kakeya-sum-difference/tree/f085c8f90ddfc68273feee05b121a921342d963b/upper-bound-lean"
+    relationship: improves
+    note: "Improves the unstarred Palomar bound 414/227 (PALOMAR-2026-12-19-000272 v1) to 618418847656/339624880701."
+  - id: "https://github.com/Jallocates/math-records-dec2026/tree/eb83c720883c5aa49ab004cde17e7e6d3aced46e/c3b_kakeya"
+    relationship: improves
+    note: "Strictly improves the starred bound 229318770171013/125937880980544 while certifying the complete semantic reduction for arbitrary abelian groups."
+status:
+  scope: >-
+    Complete end-to-end formal proof from the finite combinatorial definition of
+    graphSum, graphDiff, IsAdmissibleKakeyaExp, and C_3b in Challenge.lean to
+    C3bPalomar.c3b_kakeya_upper_bound in Solution.lean, including discrete Shannon
+    entropy, conditional independent copies, DFZ1 and all-k Matúš E_k copy-lemma
+    soundness, the 5-step Q7D tower, all 5 guarded symmetries, all 13 difference-injective
+    vertex marginals, and all 70 certificate rows. Challenge.lean contains the single
+    intentional sorry placeholder for comparator verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: Google Antigravity (Gemini Neon), OpenAI Codex (GPT-6.3 Astra), Claude Code (Claude Opus 5.5, Claude Mythos 5.2)
+      tool_setup: "Exact rational LP certificate discovery, cleanroom zero-float Python verification, and Lean 4.36.0 + Mathlib formalization with cross-model audit."
+  notes: "Justin Bronder directed the research campaign, theorem scope, and multi-model verification."
+fidelity:
+  divergences: >-
+    C_3b is defined as the infimum of admissible exponents c over finite subsets
+    A, B ⊆ ℝ and E ⊆ A × B. Both the weighted and unweighted inequalities are proved
+    more generally for every abelian group G with [AddCommGroup G], including groups
+    with 2-torsion such as 𝔽₂ⁿ. Empty sets E = ∅ are handled directly.
+review:
+  status: cross-model-audited
+  notes: "Verified with Lean 4.36.0 (#guard_msgs axiom audit), independent C++ leanchecker Solution (exit 0), independent Rust nanoda_bin (18,480 declarations, exit 0), clean Ubuntu GitHub Actions CI, and independent cross-model Gate-2 replays by GPT-6.3 Astra and Claude Opus 5.5."
+alignment:
+  namespace: C3bPalomar
+  statements:
+    - source: "Weighted and unweighted all-abelian-groups bounds and C_3b ≤ 618418847656 / 339624880701"
+      lean: C3bPalomar.c3b_kakeya_upper_bound
+      module: Solution
+      status: proved
