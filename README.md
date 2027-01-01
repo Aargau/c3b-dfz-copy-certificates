@@ -3,8 +3,11 @@
 Exact rational, zero-float, independently double-verified certificates — backed by **both** a complete end-to-end Lean 4.36.0 + Mathlib v4.36.0 Palomar Registry formalization (`palomar/`, proving `C3bPalomar.c3b_kakeya_upper_bound` from the finite combinatorial definition of $C_{3b}$ for arbitrary abelian groups) and a standalone `Init`-only Lean 4.37.1 finite certificate checker (`lean/`) — establishing two strict improvements on the Katz–Tao / Balog–Szemerédi–Gowers sum–difference hierarchy for arbitrary finite abelian groups (no 2-torsion assumption):
 
 1. **All-Abelian-Groups Sum–Difference Constant $C_{3b}$ (New Upper Bound):**
+   For any finite difference-injective coupling $(X, Y)$ on an arbitrary abelian group $G$ (where $X - Y$ determines $(X, Y)$ on the support),
    $$14603869870143\,H(X - Y) \le 10025575483564\,[H(X) + H(Y)] + 6540859482080\,H(X + Y)$$
-   giving
+   implying unconditionally for all finite $A, B \subseteq G$ and $E \subseteq A \times B$ that
+   $$|A -_E B| \le |A|^{\frac{10025575483564}{14603869870143}} \, |B|^{\frac{10025575483564}{14603869870143}} \, |A +_E B|^{\frac{6540859482080}{14603869870143}}$$
+   and hence
    $$C_{3b} \le \frac{618418847656}{339624880701} \approx 1.8208879348873307$$
    strictly improving Pantano's bound $\frac{229318770171013}{125937880980544} \approx 1.8208879519454527$ by $1.7058122 \times 10^{-8}$ (corresponding GHZ sum–difference rate $2^{C_{3b} - 2} \approx 0.883246440338116$ vs. $0.883246450781436$).
 
