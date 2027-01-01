@@ -1,0 +1,9 @@
+name = "c3b_dfz"
+version = "0.1.0"
+defaultTargets = ["C3bQ7DDFZ", "Verify"]
+
+[[lean_lib]]
+name = "C3bQ7DDFZ"
+
+[[lean_lib]]
+name = "Verify"
