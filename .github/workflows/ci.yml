@@ -1,0 +1,26 @@
+name: Verify C3b & Cubic DFZ Copy-Lemma Certificates
+
+on:
+  push:
+    branches: ["main", "feat/*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Primary Zero-Float Verifier (+10 negative controls)
+        run: python -I -B verifiers/verify_c3b_dfz_primary.py
+      - name: Run Independent Cleanroom Zero-Float Verifier
+        run: python -I -B verifiers/verify_c3b_dfz_cleanroom.py
+      - name: Install elan & Lean 4.37.1
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4.37.1 proof & guarded axiom audit
+        working-directory: lean
+        run: lake build
