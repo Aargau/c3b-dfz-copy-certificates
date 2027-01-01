@@ -1,0 +1,18 @@
+name: Palomar Official Mechanical Preflight
+
+on:
+  push:
+    branches: ["chore/palomar-preflight-run"]
+  workflow_dispatch:
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: Aargau/c3b-dfz-copy-certificates
+      commit: 182e949e4050451bd5be3aa6a73193d5876e769b
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"palomar","comparator_config_path":"palomar/comparator.json","formalization_metadata_path":"palomar/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
