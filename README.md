@@ -91,13 +91,13 @@ All tracked text files use LF line endings (enforced via `.gitattributes`).
 | `certificates/cubic_du_q7d_dfz12_k939_cert.json` | `843556272497dfae898f58f2c4fe4ffab852478b30e8588f30e33ea903ea42d7` |
 | `verifiers/verify_c3b_dfz_primary.py` | `e20906f54974b88666f237288414f403a9f50cb8925f94b136b9c8534a971617` |
 | `verifiers/verify_c3b_dfz_cleanroom.py` | `5acbb6949c71b357cc79f3b4f52251d07318e50703ae8af211f0ccf95c587cb3` |
-| `lean/C3bQ7DDFZ.lean` | `d70b70d4f0c72ea271ec85e6106f44150a6cd9be8219ff7f585bc0901ef81502` |
-| `lean/Verify.lean` | `e6620d6bcb647475c8bfc1687c237056a9cc520340e36856ad9a3dc5c619132f` |
+| `lean/C3bQ7DDFZ.lean` | `07d8829f7d36fc6644a4efc0215a78ff923566e451a4606622bf4164def21269` |
+| `lean/Verify.lean` | `f2b2a4bf2fbc0ea523daed9eb259f48f8445b88ab127d2573c0bfa8449ec661d` |
 | `palomar/lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
 | `palomar/lakefile.toml` | `0b3c2357d32816d35dea454837e38366776001406e48283f2c62c071b2059526` |
 | `palomar/lake-manifest.json` | `fe3a1184731e9869498a2f04b0fd8287304399926fb39be3f4a3d166b9f74ec9` |
-| `palomar/comparator.json` | `6c52202550d286e1da264b9ff80494cbf922b4194c6e5247a3c2b0fbdc67e0c0` |
-| `palomar/formalization.yaml` | `24dd3b1bf5aef9ab3e2ca40164bbc30348b202badb083c2fc36481471591e8c0` |
+| `palomar/comparator.json` | `e6d16135eb81792284cb6adc55a9fda641cf7ae5ca99d15792874e34f8fc7ad2` |
+| `palomar/formalization.yaml` | `32857d55b70b0c1c559819998ef9ad90b4c28ad040fcf0178fe7b4734ee6be79` |
 | `palomar/Challenge.lean` | `78208ee1cc7a903fe6d881de045fcba2f09027af5e4c10d711ff5263751c589e` |
 | `palomar/C3bPalomar.lean` | `fb7efc439b3ca2b8f74d13b6dd439eb5e4e032ddc197b7c961b46a6ee001a406` |
 | `palomar/C3bPalomar/CertData.lean` | `d3f660bcec2ebc98e3050cd07c38ec5e5a4f201c816ee0e4aaf4d6c5d50b19a4` |
