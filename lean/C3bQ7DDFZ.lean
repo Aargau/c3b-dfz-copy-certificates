@@ -1,13 +1,22 @@
 /-!
-# Standalone Lean 4 Formalization of Q7D Copy-Lemma Certificates (`DFZ1`, `DFZ2`, `E_k`)
+# Standalone Lean 4 Certificate Checker for Q7D Copy-Lemma Bounds (`DFZ1`, `DFZ2`, `E_k`)
 
-Proves with zero Mathlib, zero `sorry`, zero `native_decide`, and zero external axioms:
+`Init`-only Lean 4.37.1 formalization (zero Mathlib, zero `sorry`, zero `native_decide`,
+standard Lean core axioms only) verifying the finite algebraic and combinatorial certificate
+identities behind two rational upper bounds:
 1. All-abelian-groups $C_{3b} \le 618418847656 / 339624880701$, strictly beating Pantano (`229318770171013 / 125937880980544`).
 2. Cubic parity-section energy bound $\log_2 E_3(S_f)/n \le 365515059065768 / 105458214578779$, strictly beating `Du + Pantano raw` (`2583644635481647 / 745430803455218`).
 
-Every non-Shannon inequality (`DFZ1`, `DFZ2`, `E_3`, and the symbolic inductive step `E_k - E_{k-1}` for all `k >= 4`),
-every 7-dimensional unimodular $\mathbb{Z}$-span / difference-injectivity closure witness, every guarded Q7D symmetry chain,
-and every certificate residual is verified directly inside the Lean 4 kernel.
+**Formalization scope:** This file verifies inside the Lean 4 kernel: (i) the Copy-Lemma
+derivations of `DFZ1`, `DFZ2`, `E_3`, and the symbolic quadratic inductive step `E_k - E_{k-1}`
+together with algebraic positivity `quad_pos_of_nonneg` for all `k >= 4`; (ii) unimodularity and
+vertex preservation of the five guarded Q7D symmetries; (iii) explicit $\mathbb{Z}$-span and
+difference-injectivity closure witnesses for all `366` raw flats (with table-length guard) and
+guarded symmetry paths for all `173` canonical flats across `74` orbit representatives; and
+(iv) row positivity, CI inventory, allowed-bound enforcement, zero non-empty residuals,
+symmetrization, and strict rational comparisons. The semantic reduction from arbitrary finite
+abelian groups to the Q7D Shannon/Copy-Lemma entropy model, distributional symmetry invariance,
+and Du's cardinality/entropy inequality remain outside this `Init`-only Lean kernel.
 -/
 
 namespace C3bQ7DDFZ
@@ -1274,6 +1283,7 @@ def checkRawEntry (re : RawEntry) : Bool :=
 def checkRawRange (lo hi : Nat) : Bool :=
   (rawFlats.drop lo).take (hi - lo) |>.all checkRawEntry
 
+private theorem raw_length_ok : (rawFlats.length == 366) = true := by decide
 private theorem raw_chunk_0 : checkRawRange 0 64 = true := by decide
 private theorem raw_chunk_1 : checkRawRange 64 128 = true := by decide
 private theorem raw_chunk_2 : checkRawRange 128 192 = true := by decide
@@ -1282,8 +1292,8 @@ private theorem raw_chunk_4 : checkRawRange 256 320 = true := by decide
 private theorem raw_chunk_5 : checkRawRange 320 366 = true := by decide
 
 theorem all_raw_flat_closure_witnesses_valid :
-    (checkRawRange 0 64 && checkRawRange 64 128 && checkRawRange 128 192 && checkRawRange 192 256 && checkRawRange 256 320 && checkRawRange 320 366) = true := by
-  simp only [raw_chunk_0, raw_chunk_1, raw_chunk_2, raw_chunk_3, raw_chunk_4, raw_chunk_5]
+    ((rawFlats.length == 366) && checkRawRange 0 64 && checkRawRange 64 128 && checkRawRange 128 192 && checkRawRange 192 256 && checkRawRange 256 320 && checkRawRange 320 366) = true := by
+  simp only [raw_length_ok, raw_chunk_0, raw_chunk_1, raw_chunk_2, raw_chunk_3, raw_chunk_4, raw_chunk_5]
   rfl
 
 
@@ -1675,3 +1685,4 @@ theorem cubic_bounds_and_strictly_beats_du_pantano :
   decide
 
 end C3bQ7DDFZ
+

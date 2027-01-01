@@ -1,6 +1,6 @@
 # Self-Contained Q7D Copy-Lemma Certificates (`DFZ1`, `DFZ2`, `E_k`) for $C_{3b}$ and Cubic Parity-Section Energy
 
-Exact rational, zero-float, independently double-verified and Lean 4.37.1 (`Init`-only) formalized certificates establishing two strict improvements on the Katz–Tao / Balog–Szemerédi–Gowers sum–difference hierarchy for arbitrary finite abelian groups (no 2-torsion assumption):
+Exact rational, zero-float, independently double-verified certificates (with an `Init`-only Lean 4.37.1 finite certificate checker) establishing two strict improvements on the Katz–Tao / Balog–Szemerédi–Gowers sum–difference hierarchy for arbitrary finite abelian groups (no 2-torsion assumption):
 
 1. **All-Abelian-Groups Sum–Difference Constant $C_{3b}$ (New Upper Bound):**
    $$14603869870143\,H(X - Y) \le 10025575483564\,[H(X) + H(Y)] + 6540859482080\,H(X + Y)$$
@@ -16,7 +16,7 @@ Exact rational, zero-float, independently double-verified and Lean 4.37.1 (`Init
 
 ## Key Mathematical Ingredient
 
-Both certificates use two 4-variable, 2-step Copy-Lemma non-Shannon inequalities (`DFZ1` and `DFZ2`) derived on the 7-variable copy prefix `[([1, 8], 6), ([2], 21)]`, alongside the Matúš $E_k$ family ($k \ge 3$):
+The certificates incorporate two 4-variable, 2-step Copy-Lemma non-Shannon inequalities (`DFZ1` and `DFZ2`) derived on the 7-variable copy prefix `[([1, 8], 6), ([2], 21)]`, alongside the Matúš $E_k$ family ($k \ge 3$). Specifically, the $C_{3b}$ certificate uses `DFZ1` (plus $E_k$ up to $k = 1197$), while the cubic `DuQ7D_A` certificate uses both `DFZ1` and `DFZ2` (plus $E_k$ up to $k = 939$):
 
 - **`DFZ1`** (`56` exact rational terms, `40` positive Shannon terms):
   $$-2 I(a; b) + 4 I(a; b \mid c) + 3 I(a; c \mid b) + I(b; c \mid a) + 2 I(a; b \mid d) + 2 I(c; d) \ge 0$$
@@ -37,33 +37,36 @@ python verifiers/verify_c3b_dfz_cleanroom.py
 ```
 
 - `verifiers/verify_c3b_dfz_primary.py`: AST-enforced zero-float verifier (`no float`, `no /`, `no **`, `no assert`) checking both certificates from first principles plus `10/10` planted-error, cross-mode forgery (`BOUND Du` rejected in `C3b` mode), and 2-torsion unimodularity negative controls.
-- `verifiers/verify_c3b_dfz_cleanroom.py`: Independent cleanroom implementation using rightmost-pivot integer Hermite Normal Form and explicit $7 \times 7$ matrix symmetries, also AST-audited zero-float.
+- `verifiers/verify_c3b_dfz_cleanroom.py`: Independent cleanroom implementation using rightmost-pivot integer Hermite Normal Form, strict 7-coordinate form and 4-block cut validation, and explicit $7 \times 7$ matrix symmetries, also AST-audited zero-float.
 
-### 2. Standalone Lean 4.37.1 Formalization (`Init`-Only, Zero Mathlib, Zero `sorry`, Zero `native_decide`)
+### 2. Standalone Lean 4.37.1 Finite Certificate Checker (`Init`-Only, Zero Mathlib, Zero `sorry`, Zero `native_decide`)
 
 ```bash
 cd lean
 lake build
 ```
 
-- `lean/C3bQ7DDFZ.lean` directly verifies inside the Lean 4 kernel:
+- **Verified inside the Lean 4 kernel (`lean/C3bQ7DDFZ.lean`):**
   - unimodularity and vertex-preservation of all five guarded Q7D symmetries,
-  - the explicit Copy-Lemma proofs of `DFZ1`, `DFZ2`, `E_3`, and the symbolic inductive step `E_k - E_{k-1}` together with the algebraic positivity theorem `quad_pos_of_nonneg` for all $k \ge 4$,
-  - explicit $\mathbb{Z}$-span / difference-injectivity closure witnesses for all `366` raw flats and guarded symmetry paths for all `173` canonical flats across `74` orbit representatives (zero trusted HNF inside Lean),
-  - row positivity, CI inventory, allowed-bound enforcement, exact zero non-empty residuals, exact symmetrization, and strict rational beat inequalities for both `C_3b` (`70` rows, $\max k = 1197$) and `DuQ7D_A` (`71` rows, $\max k = 939$).
-- `lean/Verify.lean` runs `#guard_msgs in #print axioms` on all `17` exported theorems, certifying dependence solely on Lean's standard core axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx` and zero `Lean.ofReduceBool`.
+  - the explicit Copy-Lemma derivations of `DFZ1`, `DFZ2`, `E_3`, and the symbolic quadratic inductive step `E_k - E_{k-1}` together with algebraic positivity `quad_pos_of_nonneg` for all $k \ge 4$,
+  - explicit $\mathbb{Z}$-span / difference-injectivity closure witnesses for all `366` raw flats (with exact table-length guard `rawFlats.length == 366`) and guarded symmetry paths for all `173` canonical flats across `74` orbit representatives (zero trusted HNF inside Lean),
+  - row positivity, CI inventory, allowed-bound enforcement, exact zero non-empty residuals, exact symmetrization, and strict rational comparisons for both `C_3b` (`70` rows, $\max k = 1197$) and `DuQ7D_A` (`71` rows, $\max k = 939$).
+- **Scope boundary:** The semantic reduction from arbitrary finite abelian groups to the Q7D Shannon/Copy-Lemma entropy model, distributional symmetry invariance, and Du's cardinality/entropy inequality remain outside this `Init`-only Lean kernel.
+- **Axiom audit (`lean/Verify.lean`):** `#guard_msgs in #print axioms` on all `17` exported theorems certifies dependence solely on Lean's standard core axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx` and zero `Lean.ofReduceBool`.
 
 ---
 
-## Artifact Manifest (SHA-256)
+## Artifact Manifest (LF SHA-256)
 
-| File | SHA-256 |
+All tracked text files use LF line endings (enforced via `.gitattributes`).
+
+| File | SHA-256 (LF) |
 | --- | --- |
-| `certificates/c3b_q7d_dfz1_k1197_cert.json` | `0bca327738688f346a0e352713580bf27526d48783409ca3cfb4bd264b914acc` |
-| `certificates/cubic_du_q7d_dfz12_k939_cert.json` | `2afe9a380601cef0ad6370cb2ce55b0a7eea9921c162d08bb3625916d03d9e59` |
+| `certificates/c3b_q7d_dfz1_k1197_cert.json` | `e75ce90f1ca2ae1d8469ef0b82cde801a85512c55bb707ab26739b00cd1e70d5` |
+| `certificates/cubic_du_q7d_dfz12_k939_cert.json` | `843556272497dfae898f58f2c4fe4ffab852478b30e8588f30e33ea903ea42d7` |
 | `verifiers/verify_c3b_dfz_primary.py` | `e20906f54974b88666f237288414f403a9f50cb8925f94b136b9c8534a971617` |
-| `verifiers/verify_c3b_dfz_cleanroom.py` | `2b63c639391e64b54fac31237ffa798a3d95f3f7643eb2c49169dd22d2e7e95b` |
-| `lean/C3bQ7DDFZ.lean` | `e20cfe14977e0caf1a3746165285ae2d0d2ed804488e2de43aabf7067c19a34a` |
+| `verifiers/verify_c3b_dfz_cleanroom.py` | `5acbb6949c71b357cc79f3b4f52251d07318e50703ae8af211f0ccf95c587cb3` |
+| `lean/C3bQ7DDFZ.lean` | `d70b70d4f0c72ea271ec85e6106f44150a6cd9be8219ff7f585bc0901ef81502` |
 | `lean/Verify.lean` | `e6620d6bcb647475c8bfc1687c237056a9cc520340e36856ad9a3dc5c619132f` |
 
 ---
@@ -71,4 +74,4 @@ lake build
 ## Authorship & AI Contributions
 
 Directed and reviewed by Justin Bronder (`Aargau`, ORCID `0009-0006-0452-8314`).
-Copy-Lemma oracle discovery (`DFZ1`, `DFZ2`), exact-rational certificate extraction, primary/cleanroom Python verifiers, and the `Init`-only Lean 4.37.1 formalization were carried out with Gemini Neon, with independent mathematical replay, adversarial verifier hardening (including the cross-mode `BOUND Du` forgery audit), and cross-model Gate-2 verification by GPT-6.3 Astra and Claude Mythos 5.2.
+Copy-Lemma oracle discovery (`DFZ1`, `DFZ2`), exact-rational certificate extraction, primary/cleanroom Python verifiers, and the `Init`-only Lean 4.37.1 finite certificate checker were carried out with Gemini Neon, with independent mathematical replay, adversarial verifier hardening (including the cross-mode `BOUND Du` forgery, cleanroom dimension-7, and Lean raw-table-length audits), and cross-model Gate-2 verification by GPT-6.3 Astra and Claude Mythos 5.2.

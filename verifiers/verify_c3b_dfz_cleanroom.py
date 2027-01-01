@@ -47,8 +47,19 @@ def strict_load(path):
     return json.loads(path.read_bytes(), parse_float=no_f, parse_constant=no_f, object_pairs_hook=no_dup)
 
 
+def parse_block(raw):
+    check(type(raw) is list, 'block list')
+    out = []
+    for r in raw:
+        check(type(r) is list and len(r) == 7 and all(type(x) is int for x in r), 'form dim7 int')
+        out.append(tuple(r))
+    return out
+
+
 # --- Independent Rightmost-Pivot Unimodular Z-HNF ---
 def rhnf(rows):
+    for r in rows:
+        check(len(r) == 7 and all(type(x) is int for x in r), 'rhnf dim7')
     mat = [list(r) for r in rows if any(r)]
     pivots = []
     for col in range(6, -1, -1):
@@ -318,12 +329,14 @@ def replay_cert(path, expected_obj, prev_frac):
         kind = spec[0]
         check(type(w) is int and (w > 0 or (kind == 'CI' and w != 0)), 'row sign')
         if kind == 'CI':
+            check(len(spec) == 2 and type(spec[1]) is int, 'ci arity')
             i = spec[1]
             check(0 <= i < 5, 'ci')
             X, Y, Z_ = CIS[i]
             ent(w, X + Z_); ent(w, Y + Z_); ent(-w, Z_); ent(-w, X + Y + Z_)
             cis.append(i)
         elif kind == 'BOUND':
+            check(len(spec) == 2 and type(spec[1]) is str, 'bound arity')
             lbl = spec[1]
             check(lbl in allow, 'bound allowlist')
             bds[lbl] += w
@@ -332,9 +345,10 @@ def replay_cert(path, expected_obj, prev_frac):
             elif lbl == 'S': ent(-w, [SAB])
             elif lbl == 'Du': ent(-227 * w, [A, B]); ent(144 * w, [B])
         elif kind in ('MONO', 'SUB'):
-            z = [tuple(r) for r in spec[1]]
-            x = [tuple(r) for r in spec[2]]
-            y = [tuple(r) for r in spec[3]]
+            check(len(spec) == 4, 'shannon arity')
+            z = parse_block(spec[1])
+            x = parse_block(spec[2])
+            y = parse_block(spec[3])
             check(close_flat(x + z) == close_flat(x) and close_flat(y + z) == close_flat(y), 'contain')
             if kind == 'MONO':
                 check(y == z, 'mono')
@@ -342,7 +356,8 @@ def replay_cert(path, expected_obj, prev_frac):
             else:
                 ent(w, x); ent(w, y); ent(-w, z); ent(-w, x + y)
         elif kind == 'CUT_EK':
-            blks = [[tuple(r) for r in b] for b in spec[1]]
+            check(len(spec) == 3 and type(spec[1]) is list and len(spec[1]) == 4, 'ek blocks4')
+            blks = [parse_block(b) for b in spec[1]]
             k = spec[2]
             check(type(k) is int and 3 <= k <= max_k, 'k range')
             if k > used_max_k:
@@ -351,7 +366,8 @@ def replay_cert(path, expected_obj, prev_frac):
                 joined = [r for bit, blk in enumerate(blks) if m & (1 << bit) for r in blk]
                 ent(w * val, joined)
         elif kind in ('CUT_DFZ1', 'CUT_DFZ2'):
-            blks = [[tuple(r) for r in b] for b in spec[1]]
+            check(len(spec) == 2 and type(spec[1]) is list and len(spec[1]) == 4, 'dfz blocks4')
+            blks = [parse_block(b) for b in spec[1]]
             cd = DFZ1 if kind == 'CUT_DFZ1' else DFZ2
             for m, val in cd.items():
                 joined = [r for bit, blk in enumerate(blks) if m & (1 << bit) for r in blk]
